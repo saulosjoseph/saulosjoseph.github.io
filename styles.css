@@ -1,0 +1,286 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+h1, h2 {
+    color: #0078d4;
+    text-align: center;
+    margin-bottom: 25px;
+}
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 120, 212, 0.75), rgba(0, 0, 0, 0));
+    margin: 40px 0;
+}
+.section-title {
+    font-size: 1.5em;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* Activity Cards */
+.activities-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+.activity-card {
+    background-color: #e0f2f7;
+    border: 1px solid #cceeff;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.activity-card:hover {
+    background-color: #cce7ff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+.activity-card h3 {
+    color: #0078d4;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+.activity-card p {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 0;
+}
+
+/* Flashcards */
+.flashcard-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+.flashcard {
+    width: 100%;
+    height: 200px;
+    perspective: 1000px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #e0f2f7; /* Light blue */
+    border-radius: 8px;
+    font-size: 1.2em;
+}
+.flashcard-back {
+    background-color: #cce7ff; /* Slightly darker blue */
+    transform: rotateY(180deg);
+}
+.flashcard-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+.flashcard-controls button {
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+.flashcard-controls button:hover {
+    background-color: #005a9e;
+}
+.flashcard-index {
+    margin-left: 15px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+
+/* Quiz */
+.quiz-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+.quiz-config {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+.quiz-config label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+.quiz-config input[type="number"] {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+.quiz-config button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+.quiz-config button:hover {
+    background-color: #218838;
+}
+
+.question-container {
+    margin-bottom: 20px;
+    /* A área da pergunta é controlada pelo JS agora */
+}
+.question-text {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+}
+.options label {
+    display: block;
+    background-color: #f0f8ff;
+    border: 1px solid #cceeff;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.options label:hover {
+    background-color: #e0f2ff;
+    border-color: #99ddff;
+}
+.options input[type="radio"] {
+    margin-right: 10px;
+}
+.quiz-feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+.correct {
+    color: #28a745;
+}
+.incorrect {
+    color: #dc3545;
+}
+.quiz-score, .quiz-percentage {
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    color: #0078d4;
+}
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+.quiz-footer button {
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+.quiz-footer button:hover {
+    background-color: #005a9e;
+}
+#timer {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #dc3545;
+    text-align: right;
+}
+.hidden {
+    display: none;
+}
+.result-screen {
+    text-align: center;
+    margin-top: 30px;
+}
+.result-screen button {
+    margin-top: 20px;
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+.result-screen button:hover {
+    background-color: #005a9e;
+}
+.selected-option {
+    background-color: #d0efff; /* Lighter blue for selected */
+    border-color: #0078d4;
+}
